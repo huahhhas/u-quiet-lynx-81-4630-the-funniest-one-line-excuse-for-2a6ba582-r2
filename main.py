@@ -1,7 +1,16 @@
-import os
+"""Snooze excuse entry: emit the one-liner the house judge will read."""
 
-LINE = "I didn't hit snooze, I filed a nine-minute restraining order against today."
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+EXCUSE = "I didn't hit snooze, I filed a nine-minute restraining order against today."
+
+
+def emit() -> None:
+    assert 1 <= len(EXCUSE) <= 120 and "\n" not in EXCUSE
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(EXCUSE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    emit()
